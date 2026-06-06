@@ -26,7 +26,7 @@ function Avatar({ role }) {
   if (role === 'user') return null;
   return (
     <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shrink-0 shadow-sm">
-      <i className="pi pi-sparkles text-white text-sm" />
+      <i className="pi pi-microchip-ai text-white text-sm" />
     </div>
   );
 }
