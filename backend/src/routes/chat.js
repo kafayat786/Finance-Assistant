@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { runAgent } from '../agent/run.js';
+import { friendlyAIError, isTransient } from '../agent/gemini.js';
 
 const router = Router();
 
@@ -14,8 +15,8 @@ router.post('/', async (req, res) => {
     const out = await runAgent(req.userId, message, Array.isArray(history) ? history : []);
     res.json(out);
   } catch (e) {
-    console.error('[chat]', e);
-    res.status(500).json({ error: 'Assistant failed', detail: e.message });
+    console.error('[chat]', e.status || '', e.message);
+    res.status(isTransient(e) ? 503 : 502).json({ error: friendlyAIError(e) });
   }
 });
 

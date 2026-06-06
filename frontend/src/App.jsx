@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-50 bg-white/90 dark:bg-slate-800/90 backdrop-blur border-b border-slate-200 dark:border-slate-700 px-6 py-2.5 flex items-center justify-between">
+      <header className="sticky top-0 z-50 mb-2 bg-white/90 dark:bg-slate-800/90 backdrop-blur border-b border-slate-300 dark:border-slate-700 px-6 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-sm">
             <i className="pi pi-wallet text-white" />
@@ -69,12 +69,12 @@ export default function App() {
 
       <main className="flex-1 overflow-hidden">
         <SignedOut>
-          <div className="h-full flex items-center justify-center text-center px-6">
+          <div className="h-full flex items-center pt-5 justify-center text-center px-6">
             <div>
               <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg">
                 <i className="pi pi-wallet text-white text-2xl" />
               </div>
-              <h1 className="text-2xl font-semibold mb-2 text-slate-800 dark:text-slate-100">Talk to your money.</h1>
+              <h1 className="text-2xl font-semibold mb-2 pt-4 text-slate-800 dark:text-slate-100">Talk to your money.</h1>
               <p className="text-slate-500 dark:text-slate-400 mb-6">Sign in to connect your transactions and ask anything about your spending.</p>
               <SignInButton mode="modal">
                 <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg transition-colors">Get started</button>

@@ -1,11 +1,9 @@
-import { GoogleGenAI } from '@google/genai';
 import { env } from '../config/env.js';
+import { generate } from './gemini.js';
 import { toolSchemas, runTool } from './tools.js';
 import { classify } from './router.js';
 import { UserMemory } from '../models/UserMemory.js';
 import { overview } from '../services/analytics.js';
-
-const ai = new GoogleGenAI({ apiKey: env.geminiKey });
 
 function systemPrompt(memories, ov) {
   const facts = memories.length ? memories.map((m) => `- ${m.fact}`).join('\n') : '- (none yet)';
@@ -39,7 +37,7 @@ function toContents(history, message) {
 
 // Runs one assistant turn end to end: route -> tool loop -> final text.
 export async function runAgent(userId, message, history = []) {
-  const { tier } = await classify(ai, message);
+  const { tier } = await classify(message);
   const model = tier === 'complex' ? env.models.smart : env.models.cheap;
 
   const [memories, ov] = await Promise.all([UserMemory.find({ userId }).lean(), overview(userId)]);
@@ -50,7 +48,7 @@ export async function runAgent(userId, message, history = []) {
   const trace = [];
 
   for (let step = 0; step < maxSteps; step++) {
-    const res = await ai.models.generateContent({ model, contents, config });
+    const res = await generate({ model, contents, config });
     const calls = res.functionCalls || [];
 
     if (calls.length === 0) {
@@ -74,7 +72,7 @@ export async function runAgent(userId, message, history = []) {
 // Vision: extract structured receipt data. Low confidence => caller asks the
 // user to confirm rather than silently recording a wrong expense.
 export async function extractReceipt(base64, mediaType) {
-  const res = await ai.models.generateContent({
+  const res = await generate({
     model: env.models.vision,
     contents: [
       {

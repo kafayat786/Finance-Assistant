@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import multer from 'multer';
 import { extractReceipt } from '../agent/run.js';
+import { friendlyAIError, isTransient } from '../agent/gemini.js';
 import { Receipt } from '../models/Receipt.js';
 import { Transaction } from '../models/Transaction.js';
 import { normalizeMerchant, inferCategory, dedupeHash } from '../utils/normalize.js';
@@ -27,8 +28,8 @@ router.post('/', upload.single('file'), async (req, res) => {
     });
     res.json({ receiptId: receipt._id, extracted: data, needsConfirmation: true });
   } catch (e) {
-    console.error('[receipt]', e);
-    res.status(500).json({ error: 'Could not read receipt', detail: e.message });
+    console.error('[receipt]', e.status || '', e.message);
+    res.status(isTransient(e) ? 503 : 502).json({ error: friendlyAIError(e) });
   }
 });
 

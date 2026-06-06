@@ -1,4 +1,5 @@
 import { env } from '../config/env.js';
+import { generate } from './gemini.js';
 
 // The router is the cost/latency lever. A single cheap classifier call decides
 // how much effort a message deserves, so we don't run the smart model on
@@ -20,13 +21,13 @@ explaining an unfamiliar merchant, cut-back advice, or the question is ambiguous
 
 Reply exactly: {"tier":"simple"} or {"tier":"complex"}`;
 
-export async function classify(ai, message) {
+export async function classify(message) {
   try {
-    const res = await ai.models.generateContent({
+    const res = await generate({
       model: env.models.cheap,
       contents: message,
       config: { systemInstruction: CLASSIFIER_PROMPT, maxOutputTokens: 20, temperature: 0 },
-    });
+    }, 2);
     const text = res.text || '{}';
     const parsed = JSON.parse(text.match(/\{.*\}/s)?.[0] || '{}');
     return { tier: parsed.tier === 'complex' ? 'complex' : 'simple' };
