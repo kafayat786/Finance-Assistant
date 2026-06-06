@@ -1,0 +1,743 @@
+Date,Description,Amount,Category
+2025-04-01,ACME CORP PAYROLL,4200.00,Income
+2025-04-01,Uber,-32.70,Transport
+2025-04-01,Shell,-60.12,Transport
+2025-04-02,Uber,-12.10,Transport
+2025-04-02,Whole Foods Market,-58.11,Groceries
+2025-04-03,Greenwood Landlord LLC,-1800.00,Housing
+2025-04-03,Target,-112.35,Shopping
+2025-04-04,Starbucks,-6.05,Dining
+2025-04-04,Whole Foods Market,-111.96,Groceries
+2025-04-05,Netflix,-15.99,Subscriptions
+2025-04-05,Spotify,-9.99,Subscriptions
+2025-04-05,Disney Plus,-13.99,Subscriptions
+2025-04-05,Adobe Creative Cloud,-54.99,Subscriptions
+2025-04-05,Amazon,-98.47,Shopping
+2025-04-05,Starbucks,-10.73,Dining
+2025-04-05,Whole Foods Market,-101.29,Groceries
+2025-04-06,Amazon,-36.28,Shopping
+2025-04-06,Starbucks,-9.20,Dining
+2025-04-06,Whole Foods Market,-61.52,Groceries
+2025-04-07,Amazon,-65.21,Shopping
+2025-04-07,Uber,-8.07,Transport
+2025-04-08,Uber,-25.59,Transport
+2025-04-08,Shell,-64.14,Transport
+2025-04-09,Trader Joes,-70.98,Groceries
+2025-04-09,Chipotle,-17.26,Dining
+2025-04-09,Trader Joes,-71.56,Groceries
+2025-04-10,Whole Foods Market,-79.10,Groceries
+2025-04-13,Trader Joes,-42.90,Groceries
+2025-04-13,Uber,-27.79,Transport
+2025-04-13,Uber,-29.79,Transport
+2025-04-14,Uber,-10.40,Transport
+2025-04-14,Starbucks,-4.64,Dining
+2025-04-15,Target,-51.09,Shopping
+2025-04-15,Amazon,-55.99,Shopping
+2025-04-15,Chipotle,-9.65,Dining
+2025-04-18,Uber,-34.84,Transport
+2025-04-19,Chipotle,-12.19,Dining
+2025-04-20,Chipotle,-9.20,Dining
+2025-04-20,Amazon,-94.95,Shopping
+2025-04-21,Trader Joes,-62.52,Groceries
+2025-04-21,Uber,-28.63,Transport
+2025-04-21,Shell,-49.45,Transport
+2025-04-22,Trader Joes,-25.62,Groceries
+2025-04-23,Uber,-15.81,Transport
+2025-04-24,Amazon,-125.22,Shopping
+2025-04-24,Whole Foods Market,-116.27,Groceries
+2025-04-24,Uber,-24.07,Transport
+2025-04-27,Shell,-48.61,Transport
+2025-04-27,Amazon,-134.05,Shopping
+2025-04-27,Amazon,-77.34,Shopping
+2025-04-29,Whole Foods Market,-112.35,Groceries
+2025-04-30,Shell,-50.32,Transport
+2025-05-01,ACME CORP PAYROLL,4200.00,Income
+2025-05-03,Greenwood Landlord LLC,-1800.00,Housing
+2025-05-03,Chipotle,-17.56,Dining
+2025-05-03,Whole Foods Market,-115.89,Groceries
+2025-05-04,Uber,-24.77,Transport
+2025-05-04,Uber,-20.44,Transport
+2025-05-04,Uber,-14.26,Transport
+2025-05-05,Netflix,-15.99,Subscriptions
+2025-05-05,Spotify,-9.99,Subscriptions
+2025-05-05,Disney Plus,-13.99,Subscriptions
+2025-05-05,Adobe Creative Cloud,-54.99,Subscriptions
+2025-05-07,Target,-102.47,Shopping
+2025-05-09,Starbucks,-9.66,Dining
+2025-05-09,Target,-53.44,Shopping
+2025-05-11,Amazon,-133.69,Shopping
+2025-05-11,Trader Joes,-67.01,Groceries
+2025-05-12,Trader Joes,-26.75,Groceries
+2025-05-12,Trader Joes,-34.93,Groceries
+2025-05-12,Chipotle,-11.17,Dining
+2025-05-13,Starbucks,-4.45,Dining
+2025-05-13,Trader Joes,-43.82,Groceries
+2025-05-13,Whole Foods Market,-105.45,Groceries
+2025-05-15,Whole Foods Market,-96.16,Groceries
+2025-05-15,Trader Joes,-67.83,Groceries
+2025-05-15,Starbucks,-7.03,Dining
+2025-05-16,Chipotle,-15.23,Dining
+2025-05-16,Shell,-56.84,Transport
+2025-05-17,Starbucks,-8.84,Dining
+2025-05-18,Target,-71.00,Shopping
+2025-05-18,Whole Foods Market,-45.83,Groceries
+2025-05-18,Target,-92.42,Shopping
+2025-05-19,Target,-127.06,Shopping
+2025-05-19,Amazon,-175.32,Shopping
+2025-05-21,Chipotle,-9.33,Dining
+2025-05-22,Shell,-54.55,Transport
+2025-05-23,Shell,-56.58,Transport
+2025-05-23,Whole Foods Market,-105.63,Groceries
+2025-05-23,Uber,-16.30,Transport
+2025-05-28,Whole Foods Market,-53.06,Groceries
+2025-05-28,Shell,-35.21,Transport
+2025-06-01,ACME CORP PAYROLL,4200.00,Income
+2025-06-01,Shell,-43.98,Transport
+2025-06-01,Chipotle,-15.18,Dining
+2025-06-01,Chipotle,-14.63,Dining
+2025-06-02,Shell,-46.37,Transport
+2025-06-02,Whole Foods Market,-43.60,Groceries
+2025-06-02,Whole Foods Market,-68.30,Groceries
+2025-06-03,Greenwood Landlord LLC,-1800.00,Housing
+2025-06-03,Trader Joes,-66.04,Groceries
+2025-06-03,Shell,-45.60,Transport
+2025-06-05,Netflix,-15.99,Subscriptions
+2025-06-05,Spotify,-9.99,Subscriptions
+2025-06-05,Disney Plus,-13.99,Subscriptions
+2025-06-05,Adobe Creative Cloud,-54.99,Subscriptions
+2025-06-05,Chipotle,-15.50,Dining
+2025-06-07,Amazon,-96.64,Shopping
+2025-06-07,Target,-36.22,Shopping
+2025-06-08,Whole Foods Market,-117.81,Groceries
+2025-06-08,Uber,-28.05,Transport
+2025-06-09,Uber,-27.03,Transport
+2025-06-10,Whole Foods Market,-45.29,Groceries
+2025-06-10,Uber,-16.13,Transport
+2025-06-10,Starbucks,-5.57,Dining
+2025-06-11,Trader Joes,-39.43,Groceries
+2025-06-11,Uber,-19.46,Transport
+2025-06-13,Chipotle,-9.96,Dining
+2025-06-14,Shell,-62.88,Transport
+2025-06-14,Whole Foods Market,-108.85,Groceries
+2025-06-15,Shell,-56.37,Transport
+2025-06-15,Chipotle,-9.89,Dining
+2025-06-15,Target,-101.22,Shopping
+2025-06-16,Starbucks,-9.29,Dining
+2025-06-16,Chipotle,-17.50,Dining
+2025-06-16,Amazon,-129.19,Shopping
+2025-06-18,Target,-25.14,Shopping
+2025-06-18,Trader Joes,-59.80,Groceries
+2025-06-20,Starbucks,-9.29,Dining
+2025-06-20,Uber,-26.19,Transport
+2025-06-20,Uber,-13.44,Transport
+2025-06-22,Uber,-24.73,Transport
+2025-06-22,Shell,-59.02,Transport
+2025-06-23,Target,-38.02,Shopping
+2025-06-23,Target,-43.38,Shopping
+2025-06-23,Target,-37.51,Shopping
+2025-06-24,Chipotle,-11.26,Dining
+2025-06-24,Whole Foods Market,-64.08,Groceries
+2025-06-24,Uber,-33.18,Transport
+2025-06-25,Starbucks,-6.48,Dining
+2025-06-26,Starbucks,-4.45,Dining
+2025-06-27,Starbucks,-9.84,Dining
+2025-06-28,Target,-45.77,Shopping
+2025-06-28,Starbucks,-6.24,Dining
+2025-06-28,Trader Joes,-71.47,Groceries
+2025-06-30,Target,-53.06,Shopping
+2025-07-01,ACME CORP PAYROLL,4200.00,Income
+2025-07-01,Amazon,-131.63,Shopping
+2025-07-02,Uber,-33.71,Transport
+2025-07-03,Greenwood Landlord LLC,-1800.00,Housing
+2025-07-04,Trader Joes,-67.20,Groceries
+2025-07-04,Uber,-8.46,Transport
+2025-07-05,Netflix,-15.99,Subscriptions
+2025-07-05,Spotify,-9.99,Subscriptions
+2025-07-05,Disney Plus,-13.99,Subscriptions
+2025-07-05,Adobe Creative Cloud,-54.99,Subscriptions
+2025-07-05,Whole Foods Market,-54.45,Groceries
+2025-07-05,Amazon,-177.31,Shopping
+2025-07-05,Whole Foods Market,-118.35,Groceries
+2025-07-06,Shell,-54.06,Transport
+2025-07-07,Starbucks,-7.62,Dining
+2025-07-09,Amazon,-22.63,Shopping
+2025-07-09,Uber,-16.67,Transport
+2025-07-09,Trader Joes,-65.99,Groceries
+2025-07-10,Shell,-60.01,Transport
+2025-07-11,Shell,-66.52,Transport
+2025-07-11,Target,-84.28,Shopping
+2025-07-11,Target,-40.82,Shopping
+2025-07-13,Starbucks,-7.10,Dining
+2025-07-15,Chipotle,-16.74,Dining
+2025-07-15,Amazon,-161.12,Shopping
+2025-07-15,Target,-21.83,Shopping
+2025-07-16,Target,-121.72,Shopping
+2025-07-17,Target,-80.90,Shopping
+2025-07-18,Chipotle,-9.09,Dining
+2025-07-19,Shell,-45.96,Transport
+2025-07-19,Shell,-60.58,Transport
+2025-07-20,Whole Foods Market,-73.19,Groceries
+2025-07-20,Uber,-31.57,Transport
+2025-07-20,Starbucks,-4.68,Dining
+2025-07-21,Target,-128.29,Shopping
+2025-07-21,Shell,-33.76,Transport
+2025-07-21,Starbucks,-6.52,Dining
+2025-07-22,Target,-145.25,Shopping
+2025-07-22,Shell,-43.44,Transport
+2025-07-22,Trader Joes,-43.68,Groceries
+2025-07-24,Shell,-69.82,Transport
+2025-07-24,Chipotle,-9.46,Dining
+2025-07-25,Amazon,-74.15,Shopping
+2025-07-25,Target,-131.12,Shopping
+2025-07-25,Uber,-19.44,Transport
+2025-07-26,Trader Joes,-34.18,Groceries
+2025-07-26,Target,-57.77,Shopping
+2025-07-27,Starbucks,-11.49,Dining
+2025-07-28,Shell,-54.81,Transport
+2025-07-28,Chipotle,-13.71,Dining
+2025-07-28,Amazon,-80.93,Shopping
+2025-07-30,Whole Foods Market,-77.18,Groceries
+2025-07-31,Trader Joes,-35.31,Groceries
+2025-08-01,ACME CORP PAYROLL,4200.00,Income
+2025-08-01,Starbucks,-5.89,Dining
+2025-08-03,Greenwood Landlord LLC,-1800.00,Housing
+2025-08-04,Whole Foods Market,-58.06,Groceries
+2025-08-04,Target,-74.95,Shopping
+2025-08-04,Amazon,-97.87,Shopping
+2025-08-05,Netflix,-15.99,Subscriptions
+2025-08-05,Spotify,-9.99,Subscriptions
+2025-08-05,Disney Plus,-13.99,Subscriptions
+2025-08-05,Adobe Creative Cloud,-54.99,Subscriptions
+2025-08-05,Amazon,-63.20,Shopping
+2025-08-05,Target,-127.55,Shopping
+2025-08-05,Amazon,-115.96,Shopping
+2025-08-06,Uber,-31.85,Transport
+2025-08-06,Amazon,-171.61,Shopping
+2025-08-07,Starbucks,-5.47,Dining
+2025-08-07,Starbucks,-5.29,Dining
+2025-08-07,Target,-140.55,Shopping
+2025-08-09,Whole Foods Market,-76.92,Groceries
+2025-08-09,Trader Joes,-62.41,Groceries
+2025-08-10,Amazon,-145.55,Shopping
+2025-08-10,Whole Foods Market,-53.64,Groceries
+2025-08-10,Whole Foods Market,-112.50,Groceries
+2025-08-11,Chipotle,-17.36,Dining
+2025-08-11,Amazon,-119.74,Shopping
+2025-08-11,Starbucks,-11.21,Dining
+2025-08-13,Amazon,-158.16,Shopping
+2025-08-13,Amazon,-112.76,Shopping
+2025-08-13,Chipotle,-14.37,Dining
+2025-08-14,Shell,-60.15,Transport
+2025-08-14,Target,-120.57,Shopping
+2025-08-15,Target,-128.89,Shopping
+2025-08-15,Trader Joes,-60.07,Groceries
+2025-08-15,Starbucks,-11.71,Dining
+2025-08-16,Target,-32.02,Shopping
+2025-08-16,Starbucks,-11.57,Dining
+2025-08-17,Shell,-31.00,Transport
+2025-08-19,Chipotle,-17.69,Dining
+2025-08-19,Uber,-13.94,Transport
+2025-08-19,Chipotle,-11.30,Dining
+2025-08-20,Amazon,-41.05,Shopping
+2025-08-21,Trader Joes,-33.04,Groceries
+2025-08-22,Uber,-24.47,Transport
+2025-08-22,Target,-89.98,Shopping
+2025-08-22,Target,-33.11,Shopping
+2025-08-24,Amazon,-153.91,Shopping
+2025-08-24,Uber,-21.75,Transport
+2025-08-25,Uber,-29.59,Transport
+2025-08-25,Starbucks,-8.96,Dining
+2025-08-26,Chipotle,-12.30,Dining
+2025-08-26,Starbucks,-9.94,Dining
+2025-08-27,Starbucks,-5.68,Dining
+2025-08-28,Whole Foods Market,-76.50,Groceries
+2025-08-31,Target,-80.03,Shopping
+2025-08-31,Target,-20.63,Shopping
+2025-09-01,ACME CORP PAYROLL,4200.00,Income
+2025-09-01,Uber,-15.47,Transport
+2025-09-01,Chipotle,-16.09,Dining
+2025-09-01,Starbucks,-8.02,Dining
+2025-09-02,Chipotle,-13.63,Dining
+2025-09-02,Shell,-53.75,Transport
+2025-09-02,Shell,-51.04,Transport
+2025-09-03,Greenwood Landlord LLC,-1800.00,Housing
+2025-09-05,Netflix,-15.99,Subscriptions
+2025-09-05,Spotify,-9.99,Subscriptions
+2025-09-05,Disney Plus,-13.99,Subscriptions
+2025-09-05,Adobe Creative Cloud,-54.99,Subscriptions
+2025-09-05,Trader Joes,-63.48,Groceries
+2025-09-05,Chipotle,-16.34,Dining
+2025-09-05,Shell,-32.53,Transport
+2025-09-06,Trader Joes,-54.75,Groceries
+2025-09-07,Target,-79.44,Shopping
+2025-09-07,Starbucks,-8.14,Dining
+2025-09-09,Amazon,-58.46,Shopping
+2025-09-09,Amazon,-56.41,Shopping
+2025-09-10,Target,-56.57,Shopping
+2025-09-10,Starbucks,-9.47,Dining
+2025-09-10,Target,-29.98,Shopping
+2025-09-12,Whole Foods Market,-44.49,Groceries
+2025-09-12,Shell,-31.13,Transport
+2025-09-14,Starbucks,-4.94,Dining
+2025-09-14,Chipotle,-17.93,Dining
+2025-09-15,Chipotle,-16.46,Dining
+2025-09-15,Amazon,-102.57,Shopping
+2025-09-16,Shell,-49.68,Transport
+2025-09-18,Trader Joes,-31.97,Groceries
+2025-09-18,Whole Foods Market,-88.43,Groceries
+2025-09-18,Chipotle,-11.10,Dining
+2025-09-19,Starbucks,-8.39,Dining
+2025-09-19,Target,-139.19,Shopping
+2025-09-19,Target,-37.84,Shopping
+2025-09-20,Starbucks,-7.51,Dining
+2025-09-20,Whole Foods Market,-96.79,Groceries
+2025-09-21,Target,-118.81,Shopping
+2025-09-22,Uber,-19.80,Transport
+2025-09-23,Chipotle,-9.91,Dining
+2025-09-23,Chipotle,-10.80,Dining
+2025-09-23,Target,-146.13,Shopping
+2025-09-24,Target,-82.69,Shopping
+2025-09-25,Trader Joes,-43.76,Groceries
+2025-09-25,Target,-44.02,Shopping
+2025-09-25,Starbucks,-4.90,Dining
+2025-09-26,Chipotle,-14.53,Dining
+2025-09-26,Shell,-35.55,Transport
+2025-09-26,Amazon,-178.37,Shopping
+2025-09-30,Uber,-23.41,Transport
+2025-10-01,ACME CORP PAYROLL,4200.00,Income
+2025-10-01,Starbucks,-11.32,Dining
+2025-10-01,Whole Foods Market,-57.45,Groceries
+2025-10-01,Whole Foods Market,-80.90,Groceries
+2025-10-02,Uber,-8.19,Transport
+2025-10-03,Greenwood Landlord LLC,-1800.00,Housing
+2025-10-03,Whole Foods Market,-63.42,Groceries
+2025-10-04,Amazon,-76.49,Shopping
+2025-10-05,Netflix,-15.99,Subscriptions
+2025-10-05,Spotify,-9.99,Subscriptions
+2025-10-05,Disney Plus,-13.99,Subscriptions
+2025-10-05,Adobe Creative Cloud,-54.99,Subscriptions
+2025-10-05,Uber,-27.74,Transport
+2025-10-05,Starbucks,-4.91,Dining
+2025-10-05,Amazon,-52.85,Shopping
+2025-10-06,Starbucks,-4.17,Dining
+2025-10-08,Target,-29.18,Shopping
+2025-10-11,Amazon,-149.94,Shopping
+2025-10-11,Chipotle,-15.23,Dining
+2025-10-11,Amazon,-42.56,Shopping
+2025-10-12,Amazon,-44.19,Shopping
+2025-10-12,Amazon,-25.41,Shopping
+2025-10-12,Shell,-62.10,Transport
+2025-10-13,Starbucks,-10.38,Dining
+2025-10-13,Amazon,-90.13,Shopping
+2025-10-13,Target,-139.99,Shopping
+2025-10-14,Chipotle,-14.15,Dining
+2025-10-14,Chipotle,-14.80,Dining
+2025-10-15,Amazon,-68.41,Shopping
+2025-10-15,Whole Foods Market,-107.89,Groceries
+2025-10-16,Trader Joes,-38.23,Groceries
+2025-10-17,Amazon,-144.62,Shopping
+2025-10-17,Uber,-12.96,Transport
+2025-10-19,Amazon,-33.03,Shopping
+2025-10-20,Whole Foods Market,-56.63,Groceries
+2025-10-20,Shell,-47.12,Transport
+2025-10-20,Whole Foods Market,-71.03,Groceries
+2025-10-21,Whole Foods Market,-99.26,Groceries
+2025-10-21,Whole Foods Market,-67.85,Groceries
+2025-10-21,Target,-118.67,Shopping
+2025-10-22,Target,-84.19,Shopping
+2025-10-22,Whole Foods Market,-77.57,Groceries
+2025-10-23,Amazon,-193.55,Shopping
+2025-10-23,Uber,-33.71,Transport
+2025-10-23,Target,-34.48,Shopping
+2025-10-24,Starbucks,-11.57,Dining
+2025-10-24,Target,-68.43,Shopping
+2025-10-24,Starbucks,-4.16,Dining
+2025-10-25,Uber,-33.27,Transport
+2025-10-25,Whole Foods Market,-74.00,Groceries
+2025-10-25,Trader Joes,-52.13,Groceries
+2025-10-26,Target,-125.62,Shopping
+2025-10-26,Target,-92.01,Shopping
+2025-10-26,Uber,-12.82,Transport
+2025-10-27,Target,-127.35,Shopping
+2025-10-27,Uber,-33.58,Transport
+2025-10-27,Amazon,-138.93,Shopping
+2025-10-28,Amazon,-27.45,Shopping
+2025-10-28,Amazon,-110.27,Shopping
+2025-10-28,Whole Foods Market,-67.34,Groceries
+2025-10-29,Shell,-58.52,Transport
+2025-10-29,Chipotle,-11.13,Dining
+2025-10-29,Starbucks,-11.28,Dining
+2025-10-30,Trader Joes,-67.11,Groceries
+2025-10-30,Trader Joes,-27.22,Groceries
+2025-10-31,Trader Joes,-39.38,Groceries
+2025-11-01,ACME CORP PAYROLL,4200.00,Income
+2025-11-01,Trader Joes,-25.80,Groceries
+2025-11-02,Uber,-31.61,Transport
+2025-11-03,Greenwood Landlord LLC,-1800.00,Housing
+2025-11-05,Netflix,-15.99,Subscriptions
+2025-11-05,Spotify,-9.99,Subscriptions
+2025-11-05,Disney Plus,-13.99,Subscriptions
+2025-11-05,Adobe Creative Cloud,-54.99,Subscriptions
+2025-11-07,Starbucks,-7.42,Dining
+2025-11-07,Trader Joes,-38.77,Groceries
+2025-11-08,Chipotle,-12.31,Dining
+2025-11-08,Trader Joes,-28.55,Groceries
+2025-11-08,Trader Joes,-33.43,Groceries
+2025-11-10,Trader Joes,-76.85,Groceries
+2025-11-12,Whole Foods Market,-63.91,Groceries
+2025-11-12,Trader Joes,-41.70,Groceries
+2025-11-13,Whole Foods Market,-92.68,Groceries
+2025-11-14,Trader Joes,-42.49,Groceries
+2025-11-14,Target,-92.53,Shopping
+2025-11-16,Whole Foods Market,-91.47,Groceries
+2025-11-18,Target,-59.78,Shopping
+2025-11-18,Shell,-33.45,Transport
+2025-11-18,Amazon,-174.59,Shopping
+2025-11-20,Whole Foods Market,-79.25,Groceries
+2025-11-20,Amazon,-54.03,Shopping
+2025-11-22,Target,-138.21,Shopping
+2025-11-22,Starbucks,-5.37,Dining
+2025-11-22,Trader Joes,-36.09,Groceries
+2025-11-25,Chipotle,-10.70,Dining
+2025-11-25,Shell,-44.48,Transport
+2025-11-25,Target,-38.35,Shopping
+2025-11-26,Uber,-32.38,Transport
+2025-11-26,Starbucks,-6.82,Dining
+2025-11-26,Amazon,-51.75,Shopping
+2025-11-27,Amazon,-66.93,Shopping
+2025-11-27,Starbucks,-9.97,Dining
+2025-11-27,Uber,-9.90,Transport
+2025-11-28,Amazon,-21.81,Shopping
+2025-11-28,Trader Joes,-56.13,Groceries
+2025-11-28,Whole Foods Market,-45.55,Groceries
+2025-11-29,Whole Foods Market,-62.18,Groceries
+2025-11-30,Amazon,-97.69,Shopping
+2025-11-30,Uber,-15.34,Transport
+2025-12-01,ACME CORP PAYROLL,4200.00,Income
+2025-12-01,Starbucks,-7.44,Dining
+2025-12-01,Chipotle,-13.78,Dining
+2025-12-02,Trader Joes,-52.51,Groceries
+2025-12-03,Greenwood Landlord LLC,-1800.00,Housing
+2025-12-03,Uber,-15.55,Transport
+2025-12-03,Uber,-23.95,Transport
+2025-12-03,Trader Joes,-27.58,Groceries
+2025-12-04,Trader Joes,-40.87,Groceries
+2025-12-04,Uber,-9.77,Transport
+2025-12-05,Netflix,-15.99,Subscriptions
+2025-12-05,Spotify,-9.99,Subscriptions
+2025-12-05,Disney Plus,-13.99,Subscriptions
+2025-12-05,Adobe Creative Cloud,-54.99,Subscriptions
+2025-12-05,Trader Joes,-45.09,Groceries
+2025-12-05,Uber,-34.27,Transport
+2025-12-05,Shell,-58.66,Transport
+2025-12-06,Whole Foods Market,-50.86,Groceries
+2025-12-06,Whole Foods Market,-91.92,Groceries
+2025-12-06,Whole Foods Market,-69.12,Groceries
+2025-12-08,Whole Foods Market,-98.51,Groceries
+2025-12-08,Shell,-53.96,Transport
+2025-12-08,Shell,-58.59,Transport
+2025-12-09,Starbucks,-7.72,Dining
+2025-12-09,Whole Foods Market,-82.73,Groceries
+2025-12-11,Trader Joes,-34.50,Groceries
+2025-12-12,Whole Foods Market,-107.56,Groceries
+2025-12-12,Target,-82.48,Shopping
+2025-12-13,Chipotle,-12.99,Dining
+2025-12-13,Amazon,-196.53,Shopping
+2025-12-13,Uber,-30.18,Transport
+2025-12-15,Chipotle,-9.65,Dining
+2025-12-16,Trader Joes,-60.22,Groceries
+2025-12-16,Shell,-51.37,Transport
+2025-12-16,Starbucks,-10.27,Dining
+2025-12-18,Chipotle,-11.25,Dining
+2025-12-18,Starbucks,-7.27,Dining
+2025-12-18,Amazon,-94.96,Shopping
+2025-12-19,Uber,-29.12,Transport
+2025-12-21,Uber,-19.97,Transport
+2025-12-21,Trader Joes,-74.14,Groceries
+2025-12-21,Trader Joes,-59.64,Groceries
+2025-12-22,Trader Joes,-51.66,Groceries
+2025-12-22,Uber,-26.00,Transport
+2025-12-22,Whole Foods Market,-56.06,Groceries
+2025-12-23,Shell,-34.01,Transport
+2025-12-24,Amazon,-108.89,Shopping
+2025-12-24,Amazon,-101.33,Shopping
+2025-12-24,Shell,-47.03,Transport
+2025-12-26,Target,-62.69,Shopping
+2025-12-27,Amazon,-116.98,Shopping
+2025-12-27,Whole Foods Market,-70.25,Groceries
+2025-12-27,Shell,-35.41,Transport
+2025-12-29,Whole Foods Market,-77.24,Groceries
+2025-12-29,Uber,-13.53,Transport
+2025-12-29,Shell,-34.87,Transport
+2025-12-31,Uber,-8.74,Transport
+2025-12-31,Target,-76.42,Shopping
+2026-01-01,ACME CORP PAYROLL,4200.00,Income
+2026-01-01,Starbucks,-10.48,Dining
+2026-01-01,Starbucks,-6.52,Dining
+2026-01-02,Amazon,-77.67,Shopping
+2026-01-02,Target,-49.74,Shopping
+2026-01-03,Greenwood Landlord LLC,-1800.00,Housing
+2026-01-04,Whole Foods Market,-68.47,Groceries
+2026-01-04,Starbucks,-7.08,Dining
+2026-01-05,Netflix,-15.99,Subscriptions
+2026-01-05,Spotify,-9.99,Subscriptions
+2026-01-05,Disney Plus,-13.99,Subscriptions
+2026-01-05,Adobe Creative Cloud,-54.99,Subscriptions
+2026-01-05,Shell,-32.74,Transport
+2026-01-05,Amazon,-166.76,Shopping
+2026-01-06,Trader Joes,-47.48,Groceries
+2026-01-06,Amazon,-199.34,Shopping
+2026-01-06,Shell,-64.56,Transport
+2026-01-07,Trader Joes,-28.71,Groceries
+2026-01-07,Chipotle,-12.48,Dining
+2026-01-10,Starbucks,-4.44,Dining
+2026-01-10,Shell,-42.26,Transport
+2026-01-11,Target,-50.04,Shopping
+2026-01-13,Shell,-48.01,Transport
+2026-01-14,Target,-126.23,Shopping
+2026-01-15,Amazon,-46.37,Shopping
+2026-01-15,Shell,-31.78,Transport
+2026-01-15,Trader Joes,-70.20,Groceries
+2026-01-16,Shell,-35.27,Transport
+2026-01-16,Chipotle,-10.79,Dining
+2026-01-16,Uber,-13.20,Transport
+2026-01-17,Uber,-31.33,Transport
+2026-01-17,Target,-103.64,Shopping
+2026-01-17,Amazon,-30.74,Shopping
+2026-01-18,Starbucks,-5.50,Dining
+2026-01-18,Shell,-67.72,Transport
+2026-01-18,Whole Foods Market,-41.45,Groceries
+2026-01-19,Chipotle,-13.80,Dining
+2026-01-20,Shell,-47.93,Transport
+2026-01-21,Trader Joes,-25.13,Groceries
+2026-01-21,Amazon,-156.22,Shopping
+2026-01-21,Amazon,-66.03,Shopping
+2026-01-22,Starbucks,-4.51,Dining
+2026-01-22,Whole Foods Market,-62.51,Groceries
+2026-01-23,Starbucks,-5.12,Dining
+2026-01-24,Chipotle,-17.74,Dining
+2026-01-25,Chipotle,-15.87,Dining
+2026-01-25,Uber,-12.69,Transport
+2026-01-25,Uber,-11.98,Transport
+2026-01-26,Amazon,-49.81,Shopping
+2026-01-26,Target,-54.60,Shopping
+2026-01-29,Whole Foods Market,-115.55,Groceries
+2026-01-29,Starbucks,-6.00,Dining
+2026-01-31,Trader Joes,-25.59,Groceries
+2026-02-01,ACME CORP PAYROLL,4200.00,Income
+2026-02-01,Shell,-62.95,Transport
+2026-02-01,Amazon,-136.84,Shopping
+2026-02-03,Greenwood Landlord LLC,-1800.00,Housing
+2026-02-05,Netflix,-15.99,Subscriptions
+2026-02-05,Spotify,-9.99,Subscriptions
+2026-02-05,Disney Plus,-13.99,Subscriptions
+2026-02-05,Adobe Creative Cloud,-54.99,Subscriptions
+2026-02-05,Target,-102.70,Shopping
+2026-02-06,Starbucks,-7.40,Dining
+2026-02-08,Whole Foods Market,-88.76,Groceries
+2026-02-08,Shell,-39.11,Transport
+2026-02-09,Target,-128.91,Shopping
+2026-02-09,Amazon,-155.08,Shopping
+2026-02-09,Trader Joes,-31.55,Groceries
+2026-02-10,Starbucks,-9.14,Dining
+2026-02-10,Shell,-44.23,Transport
+2026-02-11,Chipotle,-16.19,Dining
+2026-02-11,Amazon,-66.28,Shopping
+2026-02-11,Whole Foods Market,-96.98,Groceries
+2026-02-12,Starbucks,-4.88,Dining
+2026-02-15,Target,-62.08,Shopping
+2026-02-15,Trader Joes,-43.69,Groceries
+2026-02-15,Whole Foods Market,-74.73,Groceries
+2026-02-16,Shell,-38.72,Transport
+2026-02-17,Shell,-57.96,Transport
+2026-02-19,Starbucks,-9.99,Dining
+2026-02-19,Trader Joes,-37.73,Groceries
+2026-02-20,Shell,-37.73,Transport
+2026-02-25,Shell,-48.93,Transport
+2026-02-25,Amazon,-173.81,Shopping
+2026-02-25,Whole Foods Market,-54.34,Groceries
+2026-02-27,Amazon,-48.30,Shopping
+2026-02-27,Uber,-20.10,Transport
+2026-02-27,Starbucks,-9.58,Dining
+2026-02-28,Trader Joes,-31.96,Groceries
+2026-03-01,ACME CORP PAYROLL,4200.00,Income
+2026-03-01,Shell,-48.02,Transport
+2026-03-03,Greenwood Landlord LLC,-1800.00,Housing
+2026-03-03,Starbucks,-11.46,Dining
+2026-03-04,Starbucks,-10.94,Dining
+2026-03-04,Target,-96.56,Shopping
+2026-03-04,Trader Joes,-65.81,Groceries
+2026-03-05,Netflix,-15.99,Subscriptions
+2026-03-05,Spotify,-9.99,Subscriptions
+2026-03-05,Disney Plus,-13.99,Subscriptions
+2026-03-05,Adobe Creative Cloud,-54.99,Subscriptions
+2026-03-05,Shell,-65.30,Transport
+2026-03-05,Shell,-60.59,Transport
+2026-03-05,Amazon,-123.66,Shopping
+2026-03-06,Trader Joes,-27.21,Groceries
+2026-03-06,Target,-46.05,Shopping
+2026-03-07,Target,-69.75,Shopping
+2026-03-07,Whole Foods Market,-79.47,Groceries
+2026-03-10,Chipotle,-11.79,Dining
+2026-03-12,Amazon,-184.41,Shopping
+2026-03-12,Uber,-28.31,Transport
+2026-03-13,Whole Foods Market,-79.08,Groceries
+2026-03-13,Chipotle,-13.32,Dining
+2026-03-14,Whole Foods Market,-60.24,Groceries
+2026-03-14,Starbucks,-6.78,Dining
+2026-03-15,Whole Foods Market,-84.99,Groceries
+2026-03-15,Amazon,-114.03,Shopping
+2026-03-16,Starbucks,-10.00,Dining
+2026-03-16,Starbucks,-7.30,Dining
+2026-03-16,Starbucks,-9.73,Dining
+2026-03-18,Shell,-67.78,Transport
+2026-03-19,Shell,-42.18,Transport
+2026-03-20,Shell,-61.07,Transport
+2026-03-21,Uber,-24.33,Transport
+2026-03-23,Whole Foods Market,-42.43,Groceries
+2026-03-23,Target,-131.18,Shopping
+2026-03-23,Trader Joes,-57.29,Groceries
+2026-03-24,Amazon,-61.40,Shopping
+2026-03-24,Target,-29.51,Shopping
+2026-03-26,Trader Joes,-34.19,Groceries
+2026-03-26,Chipotle,-9.16,Dining
+2026-03-26,Shell,-62.64,Transport
+2026-03-27,Starbucks,-11.12,Dining
+2026-03-27,Amazon,-34.66,Shopping
+2026-03-28,Amazon,-158.50,Shopping
+2026-03-29,Trader Joes,-54.46,Groceries
+2026-03-30,Shell,-48.16,Transport
+2026-03-30,Trader Joes,-77.63,Groceries
+2026-03-31,Chipotle,-14.02,Dining
+2026-04-01,ACME CORP PAYROLL,4200.00,Income
+2026-04-01,Whole Foods Market,-64.72,Groceries
+2026-04-01,Chipotle,-16.75,Dining
+2026-04-01,Amazon,-136.28,Shopping
+2026-04-02,Starbucks,-7.41,Dining
+2026-04-02,Trader Joes,-72.26,Groceries
+2026-04-02,Trader Joes,-70.82,Groceries
+2026-04-03,Greenwood Landlord LLC,-1800.00,Housing
+2026-04-03,Amazon,-199.81,Shopping
+2026-04-03,Starbucks,-10.55,Dining
+2026-04-04,Trader Joes,-63.66,Groceries
+2026-04-04,Starbucks,-5.92,Dining
+2026-04-05,Netflix,-15.99,Subscriptions
+2026-04-05,Spotify,-9.99,Subscriptions
+2026-04-05,Disney Plus,-13.99,Subscriptions
+2026-04-05,Adobe Creative Cloud,-54.99,Subscriptions
+2026-04-05,Whole Foods Market,-79.14,Groceries
+2026-04-05,Chipotle,-9.92,Dining
+2026-04-05,Chipotle,-12.01,Dining
+2026-04-06,Shell,-58.07,Transport
+2026-04-08,Starbucks,-5.59,Dining
+2026-04-08,Uber,-13.54,Transport
+2026-04-08,Target,-65.41,Shopping
+2026-04-09,Uber,-34.96,Transport
+2026-04-09,Whole Foods Market,-70.07,Groceries
+2026-04-10,Chipotle,-9.80,Dining
+2026-04-10,Uber,-9.33,Transport
+2026-04-10,Target,-60.41,Shopping
+2026-04-11,Amazon,-165.43,Shopping
+2026-04-11,Amazon,-43.52,Shopping
+2026-04-13,Starbucks,-6.23,Dining
+2026-04-13,Amazon,-35.67,Shopping
+2026-04-15,Starbucks,-8.38,Dining
+2026-04-15,Starbucks,-8.30,Dining
+2026-04-16,Chipotle,-13.59,Dining
+2026-04-16,Amazon,-110.90,Shopping
+2026-04-16,Chipotle,-14.54,Dining
+2026-04-17,Shell,-57.77,Transport
+2026-04-19,Starbucks,-10.88,Dining
+2026-04-19,Chipotle,-13.00,Dining
+2026-04-19,Chipotle,-10.61,Dining
+2026-04-21,Starbucks,-5.80,Dining
+2026-04-21,Shell,-32.85,Transport
+2026-04-21,Amazon,-62.36,Shopping
+2026-04-22,Chipotle,-16.93,Dining
+2026-04-23,Chipotle,-16.44,Dining
+2026-04-23,Chipotle,-14.05,Dining
+2026-04-24,Uber,-30.40,Transport
+2026-04-25,Target,-113.74,Shopping
+2026-04-26,Whole Foods Market,-63.86,Groceries
+2026-04-28,Uber,-11.71,Transport
+2026-04-28,Uber,-16.44,Transport
+2026-04-28,Shell,-55.37,Transport
+2026-04-29,Amazon,-172.34,Shopping
+2026-04-29,Whole Foods Market,-68.29,Groceries
+2026-04-30,Uber,-10.85,Transport
+2026-04-30,Trader Joes,-27.78,Groceries
+2026-05-01,ACME CORP PAYROLL,4200.00,Income
+2026-05-01,Chipotle,-9.70,Dining
+2026-05-01,Chipotle,-9.65,Dining
+2026-05-01,Starbucks,-4.81,Dining
+2026-05-02,Whole Foods Market,-84.65,Groceries
+2026-05-02,Target,-70.66,Shopping
+2026-05-03,Greenwood Landlord LLC,-1800.00,Housing
+2026-05-03,Starbucks,-7.54,Dining
+2026-05-03,Shell,-66.17,Transport
+2026-05-04,Trader Joes,-33.77,Groceries
+2026-05-04,Target,-43.69,Shopping
+2026-05-05,Netflix,-15.99,Subscriptions
+2026-05-05,Spotify,-9.99,Subscriptions
+2026-05-05,Disney Plus,-13.99,Subscriptions
+2026-05-05,Adobe Creative Cloud,-54.99,Subscriptions
+2026-05-05,Chipotle,-15.07,Dining
+2026-05-07,Starbucks,-10.36,Dining
+2026-05-07,Whole Foods Market,-67.14,Groceries
+2026-05-07,Trader Joes,-69.68,Groceries
+2026-05-08,Shell,-40.77,Transport
+2026-05-08,Starbucks,-8.37,Dining
+2026-05-08,Target,-113.99,Shopping
+2026-05-09,Shell,-44.97,Transport
+2026-05-09,Target,-94.97,Shopping
+2026-05-09,Shell,-41.77,Transport
+2026-05-10,Trader Joes,-72.88,Groceries
+2026-05-11,Whole Foods Market,-75.75,Groceries
+2026-05-12,Trader Joes,-56.08,Groceries
+2026-05-12,Shell,-42.26,Transport
+2026-05-13,Shell,-61.32,Transport
+2026-05-13,Trader Joes,-39.74,Groceries
+2026-05-13,Shell,-51.02,Transport
+2026-05-18,Trader Joes,-65.36,Groceries
+2026-05-20,Trader Joes,-25.34,Groceries
+2026-05-20,Uber,-24.93,Transport
+2026-05-20,Uber,-25.12,Transport
+2026-05-21,Whole Foods Market,-75.30,Groceries
+2026-05-21,Starbucks,-10.54,Dining
+2026-05-21,Uber,-18.80,Transport
+2026-05-22,Chipotle,-12.54,Dining
+2026-05-22,Trader Joes,-72.24,Groceries
+2026-05-23,Trader Joes,-77.51,Groceries
+2026-05-24,Starbucks,-7.07,Dining
+2026-05-24,Chipotle,-12.94,Dining
+2026-05-25,Whole Foods Market,-87.57,Groceries
+2026-05-29,Whole Foods Market,-54.27,Groceries
+2026-05-30,Starbucks,-10.87,Dining
+2026-05-30,Target,-116.93,Shopping
+2026-05-30,Starbucks,-10.87,Dining
+2026-05-31,Shell,-43.46,Transport
+2026-05-31,Target,-132.74,Shopping
+2026-06-01,ACME CORP PAYROLL,4200.00,Income
+2026-06-01,Trader Joes,-36.33,Groceries
+2026-06-01,Starbucks,-5.22,Dining
+2026-06-02,Starbucks,-5.23,Dining
+2026-06-02,Target,-50.55,Shopping
+2026-06-03,Greenwood Landlord LLC,-1800.00,Housing
+2026-06-03,Chipotle,-13.34,Dining
+2026-06-03,Whole Foods Market,-100.65,Groceries
+2026-06-03,Uber,-14.34,Transport
+2026-06-04,Starbucks,-8.56,Dining
+2026-06-05,Netflix,-15.99,Subscriptions
+2026-06-05,Spotify,-9.99,Subscriptions
+2026-06-05,Disney Plus,-13.99,Subscriptions
+2026-06-05,Adobe Creative Cloud,-54.99,Subscriptions
+2026-06-05,Trader Joes,-54.52,Groceries
+2026-06-05,Uber,-12.04,Transport
+2026-06-05,Trader Joes,-54.52,Groceries
+2026-05-20,Best Buy,-2499.00,Shopping
+2026-05-21,DUPLICATE Starbucks,-6.50,Dining
+2026-05-21,DUPLICATE Starbucks,-6.50,Dining
+,Missing date row,-10.00,Dining
+2026-05-22,No amount row,,Shopping
+not-a-date,Garbage,NaN,???
+2026-05-23,AMZN MKTP US*2X9KL,-$42.10,Shopping
