@@ -3,4 +3,5 @@
 @tailwind utilities;
 
 html, body, #root { height: 100%; }
-body { margin: 0; background: #f8fafc; color: #1e293b; }
+body { margin: 0; background: #f8fafc; color: #1e293b; transition: background-color 0.2s ease; }
+html.dark body { background: #0f172a; color: #e2e8f0; }

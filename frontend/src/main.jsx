@@ -3,11 +3,14 @@ import ReactDOM from 'react-dom/client';
 import { ClerkProvider } from '@clerk/clerk-react';
 import { PrimeReactProvider } from 'primereact/api';
 import App from './App.jsx';
+import { getInitialTheme, applyTheme } from './lib/theme';
 
-import 'primereact/resources/themes/lara-light-indigo/theme.css';
 import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
 import './index.css';
+
+// Set the PrimeReact theme + dark class before first paint (avoids a flash).
+applyTheme(getInitialTheme());
 
 const key = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 if (!key) console.warn('Missing VITE_CLERK_PUBLISHABLE_KEY');

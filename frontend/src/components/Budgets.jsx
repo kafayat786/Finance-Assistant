@@ -23,15 +23,15 @@ export default function Budgets() {
   };
 
   return (
-    <div className="bg-white border rounded-lg p-4">
-      <h3 className="font-semibold mb-3">Budgets</h3>
+    <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-sm p-4">
+      <h3 className="font-semibold mb-3 flex items-center gap-2 text-slate-700 dark:text-slate-200"><i className="pi pi-chart-pie text-indigo-500" />Budgets</h3>
       <div className="space-y-3 mb-4">
         {budgets.length === 0 && <p className="text-slate-400 text-sm">No budgets yet. Set one below — or just tell the assistant "budget $400 for dining".</p>}
         {budgets.map((b) => (
           <div key={b.category}>
             <div className="flex justify-between text-sm mb-1">
-              <span>{b.category}</span>
-              <span className={b.status === 'over' ? 'text-rose-600 font-medium' : 'text-slate-500'}>${b.spent} / ${b.limit}</span>
+              <span className="text-slate-600 dark:text-slate-300">{b.category}</span>
+              <span className={b.status === 'over' ? 'text-rose-600 font-medium' : 'text-slate-500 dark:text-slate-400'}>${b.spent} / ${b.limit}</span>
             </div>
             <ProgressBar value={Math.min(100, b.pct)} color={toneFor(b.status)} showValue={false} style={{ height: '8px' }} />
           </div>
