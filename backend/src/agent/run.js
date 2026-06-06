@@ -1,11 +1,11 @@
-import Anthropic from '@anthropic-ai/sdk';
+import { GoogleGenAI } from '@google/genai';
 import { env } from '../config/env.js';
 import { toolSchemas, runTool } from './tools.js';
 import { classify } from './router.js';
 import { UserMemory } from '../models/UserMemory.js';
 import { overview } from '../services/analytics.js';
 
-const client = new Anthropic({ apiKey: env.anthropicKey });
+const ai = new GoogleGenAI({ apiKey: env.geminiKey });
 
 function systemPrompt(memories, ov) {
   const facts = memories.length ? memories.map((m) => `- ${m.fact}`).join('\n') : '- (none yet)';
@@ -13,8 +13,8 @@ function systemPrompt(memories, ov) {
   return `You are a personal finance assistant. Today is ${new Date().toISOString().slice(0, 10)}.
 The user has ${ov.transactions} transactions on file (${range}).
 
-Use tools to fetch real numbers — never invent figures. After tools return, answer
-concisely in plain English with the actual numbers. Currency is USD.
+Use the tools to fetch real numbers — never invent figures. After tools return,
+answer concisely in plain English with the actual numbers. Currency is USD.
 
 Things the user has told you to remember (apply them):
 ${facts}
@@ -22,82 +22,79 @@ ${facts}
 Rules:
 - If the question is ambiguous, ask one short clarifying question instead of guessing.
 - If the data can't answer it, say so plainly. Do not fabricate.
-- If a web result and the user's own data disagree, surface both and note the conflict.
+- If you explain an unfamiliar merchant from general knowledge, say it's a best guess.
 - Keep answers tight. Lead with the number, then one line of context.`;
 }
 
-const WEB_TOOL = { type: 'web_search_20250305', name: 'web_search', max_uses: 3 };
+const tools = [{ functionDeclarations: toolSchemas }];
+
+// Convert the client's plain {role, content} history into Gemini's contents.
+function toContents(history, message) {
+  const contents = history
+    .filter((m) => typeof m.content === 'string' && m.content.trim())
+    .map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
+  contents.push({ role: 'user', parts: [{ text: message }] });
+  return contents;
+}
 
 // Runs one assistant turn end to end: route -> tool loop -> final text.
 export async function runAgent(userId, message, history = []) {
-  const { tier, needsWeb } = await classify(client, message);
+  const { tier } = await classify(ai, message);
   const model = tier === 'complex' ? env.models.smart : env.models.cheap;
 
-  const [memories, ov] = await Promise.all([
-    UserMemory.find({ userId }).lean(),
-    overview(userId),
-  ]);
+  const [memories, ov] = await Promise.all([UserMemory.find({ userId }).lean(), overview(userId)]);
+  const config = { systemInstruction: systemPrompt(memories, ov), tools, maxOutputTokens: 1024 };
 
-  const tools = [...toolSchemas];
-  if (needsWeb) tools.push(WEB_TOOL);
-
-  const messages = [...history, { role: 'user', content: message }];
+  const contents = toContents(history, message);
   const maxSteps = tier === 'complex' ? 6 : 3; // bound work => bound cost/latency
   const trace = [];
 
   for (let step = 0; step < maxSteps; step++) {
-    const res = await client.messages.create({
-      model,
-      max_tokens: 1024,
-      system: systemPrompt(memories, ov),
-      tools,
-      messages,
-    });
+    const res = await ai.models.generateContent({ model, contents, config });
+    const calls = res.functionCalls || [];
 
-    messages.push({ role: 'assistant', content: res.content });
-
-    if (res.stop_reason !== 'tool_use') {
-      const text = res.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n').trim();
-      return { reply: text, tier, model, trace };
+    if (calls.length === 0) {
+      return { reply: (res.text || '').trim() || "I'm not sure how to answer that.", tier, model, trace };
     }
 
-    // Execute every tool the model asked for this step (web_search is handled
-    // server-side by Anthropic, so we only run our own tools here).
-    const toolUses = res.content.filter((c) => c.type === 'tool_use');
-    const results = [];
-    for (const tu of toolUses) {
-      const out = await runTool(tu.name, userId, tu.input);
-      trace.push({ tool: tu.name, input: tu.input });
-      results.push({ type: 'tool_result', tool_use_id: tu.id, content: JSON.stringify(out) });
+    // Echo the model's function-call turn, then run each tool and feed results back.
+    contents.push({ role: 'model', parts: calls.map((fc) => ({ functionCall: fc })) });
+    const parts = [];
+    for (const fc of calls) {
+      const out = await runTool(fc.name, userId, fc.args);
+      trace.push({ tool: fc.name, input: fc.args });
+      parts.push({ functionResponse: { name: fc.name, response: { result: out } } });
     }
-    messages.push({ role: 'user', content: results });
+    contents.push({ role: 'user', parts });
   }
 
   return { reply: "I couldn't complete that in a reasonable number of steps. Try narrowing the question.", tier, model, trace };
 }
 
-// Vision: extract structured receipt data. Low confidence => caller asks user
-// to confirm rather than silently recording a wrong expense.
+// Vision: extract structured receipt data. Low confidence => caller asks the
+// user to confirm rather than silently recording a wrong expense.
 export async function extractReceipt(base64, mediaType) {
-  const res = await client.messages.create({
+  const res = await ai.models.generateContent({
     model: env.models.vision,
-    max_tokens: 512,
-    system: `Extract receipt data. Reply ONLY minified JSON:
-{"merchant":string,"date":"YYYY-MM-DD"|null,"total":number|null,"items":[{"name":string,"price":number}],"confidence":"high"|"low"}
-Use "low" confidence if the image is blurry, rotated, cut off, foreign-language, or fields are unclear.`,
-    messages: [
+    contents: [
       {
         role: 'user',
-        content: [
-          { type: 'image', source: { type: 'base64', media_type: mediaType, data: base64 } },
-          { type: 'text', text: 'Extract this receipt.' },
+        parts: [
+          { inlineData: { mimeType: mediaType, data: base64 } },
+          { text: 'Extract this receipt.' },
         ],
       },
     ],
+    config: {
+      systemInstruction: `Extract receipt data. Reply ONLY minified JSON:
+{"merchant":string,"date":"YYYY-MM-DD"|null,"total":number|null,"items":[{"name":string,"price":number}],"confidence":"high"|"low"}
+Use "low" confidence if the image is blurry, rotated, cut off, foreign-language, or fields are unclear.`,
+      responseMimeType: 'application/json',
+      maxOutputTokens: 512,
+    },
   });
-  const text = res.content.find((c) => c.type === 'text')?.text || '{}';
   try {
-    return JSON.parse(text.match(/\{.*\}/s)?.[0] || '{}');
+    return JSON.parse((res.text || '{}').match(/\{.*\}/s)?.[0] || '{}');
   } catch {
     return { confidence: 'low', merchant: null, total: null, items: [] };
   }

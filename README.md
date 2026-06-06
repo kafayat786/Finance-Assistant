@@ -37,11 +37,11 @@ Express API ── clerkMiddleware → requireUser (scopes everything to userId)
         │
    ┌────┴── Router (cheap classifier) ── picks tier + model ───────────────┐
    │                                                                        │
- simple tier (Haiku, ≤3 steps)                 complex tier (Sonnet, ≤6 steps, +web search)
+ simple tier (Flash-Lite, ≤3 steps)            complex tier (Flash, ≤6 steps)
    │                                                                        │
    └──────────────── Tool-calling loop over deterministic tools ───────────┘
                                    │
-        MongoDB aggregation pipelines (the math)         Anthropic vision (receipts)
+        MongoDB aggregation pipelines (the math)         Gemini vision (receipts)
                                    │
    Mongo: transactions · budgets · userMemory · receipts
 ```
@@ -51,9 +51,9 @@ Express API ── clerkMiddleware → requireUser (scopes everything to userId)
 **1. Route, don't brute-force every request.**
 The ten capabilities are *not the same kind of work*. A cheap classifier
 ([`agent/router.js`](backend/src/agent/router.js)) tags each message `simple` or
-`complex`. Simple lookups ("how much on groceries last month") run on **Haiku** with a
-tight step budget and no web access. Complex/ambiguous requests, time comparisons, and
-unknown-merchant lookups run on **Sonnet** with web search enabled. This is the
+`complex`. Simple lookups ("how much on groceries last month") run on **Gemini 2.5
+Flash-Lite** with a tight step budget. Complex/ambiguous requests, time comparisons, and
+unknown-merchant explanations run on the stronger **Gemini 2.5 Flash**. This is the
 cost/latency lever — we don't pay for heavy reasoning on a one-shot total.
 
 **2. The database does the math; the LLM only phrases small summaries.**
@@ -81,7 +81,7 @@ errors are returned to the model as data so it can recover rather than crash.
 | 4 | Flag unusual activity | Per-category mean/stddev; flag > 2.5σ | simple |
 | 5 | Compare across time | Monthly spend series + delta vs average | complex |
 | 6 | Track a budget | `get_budget_status` / `set_budget`; warning at 80% | simple |
-| 7 | Look up unfamiliar charges | Anthropic **web search** tool (complex tier only) | complex |
+| 7 | Look up unfamiliar charges | Model explains the merchant from general knowledge (best-guess flagged) | complex |
 | 8 | Plain-English summary | Aggregations → model phrases the numbers | complex |
 | 9 | Suggest where to cut back | Spend breakdown + subscriptions → model reasons | complex |
 | 10 | Remember user context | `save_memory` tool → injected into system prompt | simple |
@@ -99,7 +99,9 @@ errors are returned to the model as data so it can recover rather than crash.
 - **Ambiguous question** — the system prompt instructs the agent to ask one clarifying
   question instead of guessing.
 - **Unanswerable from data** — instructed to say so plainly, not fabricate.
-- **Contradiction (web vs. own data)** — instructed to surface both and note the conflict.
+- **Best-guess merchant explanations** — when explaining an unfamiliar charge from the
+  model's general knowledge, it's instructed to flag it as a best guess rather than assert
+  it as fact.
 - **Slow/expensive request** — bounded step counts + DB-side aggregation; no naive
   full-history scans ever reach the model.
 
@@ -113,8 +115,10 @@ errors are returned to the model as data so it can recover rather than crash.
 - **Why Mongo over SQL** — the task leans on time-window aggregations, which Mongo's
   `$group`/`$stdDevPop`/date operators handle well; flexible documents also suit messy,
   varied CSV imports. (SQL would be an equally defensible choice.)
-- **Model tiers** — Haiku for routing + simple, Sonnet for complex + vision. Configurable
-  via env so the cost/quality balance can be retuned without code changes.
+- **Model tiers (Gemini)** — Gemini 2.5 **Flash-Lite** for routing + simple lookups,
+  **Flash** for complex reasoning + vision. All on Gemini's free tier. Model IDs are env
+  vars, so the cost/quality balance can be retuned (or the provider swapped) without code
+  changes — the LLM layer is isolated to `agent/`.
 - **Chat history kept client-side** — sent as recent turns per request. Simple and
   stateless; a `Conversation` collection is the obvious next step.
 
@@ -122,6 +126,11 @@ errors are returned to the model as data so it can recover rather than crash.
 
 - **No real bank integration** — CSV import + a sample generator stand in for the mock
   bank endpoint.
+- **No live web lookup** — capability #7 ("look up unfamiliar charges online") is served
+  by the model's general knowledge rather than a live search. Gemini's free tier can't
+  cleanly combine function-calling with Google Search grounding in one call, so I chose a
+  best-guess explanation (clearly flagged) over a fragile integration. Adding grounding —
+  or a dedicated search step — is a clean drop-in later.
 - **No streaming responses** — replies return as a single JSON payload. Streaming (SSE)
   is the clear UX upgrade but wasn't core to the evaluation.
 - **No background jobs** — anomaly/recurring detection runs on-request. At scale these
@@ -136,20 +145,21 @@ errors are returned to the model as data so it can recover rather than crash.
 - Recurring detection assumes monthly cadence (25–35 day gaps); weekly/annual not yet
   covered.
 - Category inference is keyword-based; good enough for a demo, not exhaustive.
-- Web search results aren't cached, so repeated unknown-charge lookups re-query.
+- Free-tier Gemini has per-minute rate limits (esp. Pro at 5 RPM), so the smart tier uses
+  Flash; heavy concurrent use would need paid quota.
 
 ---
 
 ## Running it locally
 
 ### Prerequisites
-- Node 18+, a MongoDB instance (local or Atlas), a [Clerk](https://clerk.com) app, and an
-  [Anthropic API key](https://console.anthropic.com).
+- Node 18+, a MongoDB instance (local or Atlas), a [Clerk](https://clerk.com) app, and a
+  free [Gemini API key](https://aistudio.google.com/apikey) (no credit card required).
 
 ### Backend
 ```bash
 cd backend
-cp .env.example .env        # fill in MONGO_URI, CLERK_SECRET_KEY, ANTHROPIC_API_KEY
+cp .env.example .env        # fill in MONGO_URI, CLERK_SECRET_KEY, GEMINI_API_KEY
 npm install
 node src/scripts/generateSample.js   # writes data/sample_transactions.csv
 npm run dev                 # http://localhost:4000

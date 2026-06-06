@@ -1,38 +1,37 @@
 import { env } from '../config/env.js';
 
 // The router is the cost/latency lever. A single cheap classifier call decides
-// how much effort a message deserves, so we don't run the smart model (or a
-// web search) on "how much did I spend on coffee".
+// how much effort a message deserves, so we don't run the smart model on
+// "how much did I spend on coffee".
 //
 // Tiers:
-//   simple  -> 1-2 deterministic tool calls, cheap model, no web. (lookups, budget)
-//   complex -> multi-step reasoning, smart model, web search enabled. (compare,
-//              unknown-charge lookup, cut-back advice, anything ambiguous)
+//   simple  -> 1-2 deterministic tool calls, cheapest model. (lookups, budget)
+//   complex -> multi-step reasoning over long history or judgement calls,
+//              smarter model. (compare-over-time, cut-back advice, ambiguous,
+//              unknown-merchant explanations)
 const CLASSIFIER_PROMPT = `You are a fast router for a personal finance assistant.
-Classify the user's latest message into exactly one tier and reply with ONLY minified JSON.
+Classify the user's latest message into exactly one tier. Reply with ONLY minified JSON.
 
-simple: direct lookups answerable from the user's own data with 1-2 tool calls —
+simple: direct lookups answerable from the user's own data in 1-2 tool calls —
 spending totals, biggest purchase, budget status, listing subscriptions, saving a fact.
 
-complex: needs multi-step reasoning, comparison over long history, judgement, web
-lookup of an unknown merchant, cut-back advice, or the question is ambiguous.
+complex: needs multi-step reasoning, comparison over long history, judgement,
+explaining an unfamiliar merchant, cut-back advice, or the question is ambiguous.
 
-Reply: {"tier":"simple"|"complex","needsWeb":boolean}`;
+Reply exactly: {"tier":"simple"} or {"tier":"complex"}`;
 
-export async function classify(client, message) {
+export async function classify(ai, message) {
   try {
-    const res = await client.messages.create({
+    const res = await ai.models.generateContent({
       model: env.models.cheap,
-      max_tokens: 30,
-      system: CLASSIFIER_PROMPT,
-      messages: [{ role: 'user', content: message }],
+      contents: message,
+      config: { systemInstruction: CLASSIFIER_PROMPT, maxOutputTokens: 20, temperature: 0 },
     });
-    const text = res.content.find((c) => c.type === 'text')?.text || '{}';
+    const text = res.text || '{}';
     const parsed = JSON.parse(text.match(/\{.*\}/s)?.[0] || '{}');
-    const tier = parsed.tier === 'complex' ? 'complex' : 'simple';
-    return { tier, needsWeb: tier === 'complex' && parsed.needsWeb !== false ? !!parsed.needsWeb : false };
+    return { tier: parsed.tier === 'complex' ? 'complex' : 'simple' };
   } catch {
     // Fail safe toward the capable path so we never under-serve a request.
-    return { tier: 'complex', needsWeb: false };
+    return { tier: 'complex' };
   }
 }

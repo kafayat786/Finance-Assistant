@@ -1,63 +1,67 @@
+import { Type } from '@google/genai';
 import * as analytics from '../services/analytics.js';
 import { Budget } from '../models/Budget.js';
 import { UserMemory } from '../models/UserMemory.js';
 
-// Tool schemas exposed to the model. Each maps to a deterministic DB operation
-// — the model decides WHICH to call and with what args; the math is ours.
+// Gemini function declarations. Each maps to a deterministic DB operation — the
+// model decides WHICH to call and with what args; the math stays ours.
 export const toolSchemas = [
   {
     name: 'query_spending',
     description: 'Total spend, per-category breakdown and top purchases for a date window. Use for "how much did I spend on X", "biggest purchase".',
-    input_schema: {
-      type: 'object',
+    parameters: {
+      type: Type.OBJECT,
       properties: {
-        start: { type: 'string', description: 'ISO date, inclusive (optional)' },
-        end: { type: 'string', description: 'ISO date, inclusive (optional)' },
-        category: { type: 'string', description: 'Filter to one category (optional)' },
+        start: { type: Type.STRING, description: 'ISO date YYYY-MM-DD, inclusive (optional)' },
+        end: { type: Type.STRING, description: 'ISO date YYYY-MM-DD, inclusive (optional)' },
+        category: { type: Type.STRING, description: 'Filter to one category (optional)' },
       },
     },
   },
   {
     name: 'compare_periods',
     description: 'Monthly spend trend over recent months with average and % delta vs that average. Use for "am I spending more than usual".',
-    input_schema: {
-      type: 'object',
+    parameters: {
+      type: Type.OBJECT,
       properties: {
-        months: { type: 'number', description: 'How many months back (default 6)' },
-        category: { type: 'string' },
+        months: { type: Type.NUMBER, description: 'How many months back (default 6)' },
+        category: { type: Type.STRING, description: 'Optional category filter' },
       },
     },
   },
   {
     name: 'detect_recurring',
     description: 'Find recurring/subscription charges (same merchant, roughly monthly).',
-    input_schema: { type: 'object', properties: {} },
+    parameters: { type: Type.OBJECT, properties: {} },
   },
   {
     name: 'detect_anomalies',
-    description: 'Flag charges that are unusually large vs the user\'s own category history.',
-    input_schema: { type: 'object', properties: { lookbackDays: { type: 'number' } } },
+    description: "Flag charges that are unusually large vs the user's own category history.",
+    parameters: { type: Type.OBJECT, properties: { lookbackDays: { type: Type.NUMBER, description: 'Days to look back (default 90)' } } },
   },
   {
     name: 'get_budget_status',
     description: 'Current-month spend vs each budget, with over/warning/ok status.',
-    input_schema: { type: 'object', properties: {} },
+    parameters: { type: Type.OBJECT, properties: {} },
   },
   {
     name: 'set_budget',
     description: 'Create or update a monthly budget for a category (use "Overall" for total).',
-    input_schema: {
-      type: 'object',
-      properties: { category: { type: 'string' }, limit: { type: 'number' } },
+    parameters: {
+      type: Type.OBJECT,
+      properties: { category: { type: Type.STRING }, limit: { type: Type.NUMBER } },
       required: ['category', 'limit'],
     },
   },
   {
     name: 'save_memory',
     description: 'Persist a durable fact the user states about themselves, e.g. "I get paid on the 1st" or "don\'t count rent in my food budget". Only for lasting facts, not one-off questions.',
-    input_schema: {
-      type: 'object',
-      properties: { fact: { type: 'string' }, kind: { type: 'string', enum: ['income', 'rule', 'preference'] } },
+    parameters: {
+      type: Type.OBJECT,
+      properties: {
+        fact: { type: Type.STRING },
+        kind: { type: Type.STRING, enum: ['income', 'rule', 'preference'], description: 'Category of fact' },
+      },
       required: ['fact'],
     },
   },
