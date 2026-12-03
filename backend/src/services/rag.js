@@ -66,23 +66,58 @@ export async function extractText(file) {
 export async function indexDocument(userId, source, text) {
   const chunks = chunkText(text);
   if (!chunks.length) return { docId: null, chunks: 0 };
-  const vectors = await embed(chunks, 'RETRIEVAL_DOCUMENT');
+  // If embedding fails (quota/outage) we still store the text so keyword
+  // search works; such chunks simply have no vector.
+  let vectors = [];
+  let embedded = true;
+  try {
+    vectors = await embed(chunks, 'RETRIEVAL_DOCUMENT');
+  } catch (e) {
+    console.warn('[rag] embedding failed, indexing text only:', e.message);
+    embedded = false;
+  }
   const docId = randomUUID();
   await DocChunk.insertMany(
-    chunks.map((t, i) => ({ userId, docId, source, chunkIndex: i, text: t, embedding: vectors[i] }))
+    chunks.map((t, i) => ({ userId, docId, source, chunkIndex: i, text: t, embedding: vectors[i] || [] }))
   );
-  return { docId, chunks: chunks.length };
+  return { docId, chunks: chunks.length, embedded };
+}
+
+const STOP = new Set('the a an and or of to in on for is are was were my me i it this that what how much do does did with from at by be as about your you can show tell'.split(' '));
+const terms = (s) => (s.toLowerCase().match(/[a-z0-9$%.]{2,}/g) || []).filter((w) => !STOP.has(w));
+
+// Fallback retrieval with no AI: score chunks by overlap of query terms.
+export async function keywordSearch(userId, query, k = 4) {
+  const q = [...new Set(terms(query))];
+  if (!q.length) return [];
+  const all = await DocChunk.find({ userId }).lean();
+  return all
+    .map((c) => {
+      const set = new Set(terms(c.text));
+      const hit = q.filter((t) => set.has(t)).length;
+      return { source: c.source, text: c.text, score: +(hit / q.length).toFixed(3) };
+    })
+    .filter((c) => c.score >= 0.3)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, k);
 }
 
 export async function searchDocuments(userId, query, k = 4) {
-  const [qv] = await embed([query], 'RETRIEVAL_QUERY');
-  const all = await DocChunk.find({ userId }).select('+embedding').lean();
-  return all
-    .map((c) => ({ source: c.source, text: c.text, score: cosine(qv, c.embedding) }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, k)
-    .filter((c) => c.score > 0.45)
-    .map((c) => ({ source: c.source, text: c.text, score: +c.score.toFixed(3) }));
+  try {
+    const [qv] = await embed([query], 'RETRIEVAL_QUERY');
+    const all = await DocChunk.find({ userId }).select('+embedding').lean();
+    const hits = all
+      .filter((c) => c.embedding?.length === qv.length)
+      .map((c) => ({ source: c.source, text: c.text, score: cosine(qv, c.embedding) }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, k)
+      .filter((c) => c.score > 0.45)
+      .map((c) => ({ source: c.source, text: c.text, score: +c.score.toFixed(3) }));
+    if (hits.length) return hits;
+  } catch (e) {
+    console.warn('[rag] vector search failed, using keyword fallback:', e.message);
+  }
+  return keywordSearch(userId, query, k);
 }
 
 export async function listDocuments(userId) {
