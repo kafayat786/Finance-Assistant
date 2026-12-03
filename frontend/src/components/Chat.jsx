@@ -55,6 +55,7 @@ export default function Chat() {
   const [pendingReceipt, setPendingReceipt] = useState(null);
   const toast = useRef(null);
   const csvRef = useRef(null);
+  const docRef = useRef(null);
   const receiptRef = useRef(null);
   const endRef = useRef(null);
 
@@ -92,6 +93,21 @@ export default function Chat() {
       setMessages((m) => [...m, { role: 'assistant', content: `✅ Imported **${r.inserted}** transactions — ${r.duplicates} duplicates skipped, ${r.rejectedCount || 0} junk rows rejected. Ask me anything!` }]);
     } catch (err) {
       toast.current.show({ severity: 'error', summary: 'Import failed', detail: err.message });
+    } finally {
+      setLoading(false);
+      e.target.value = '';
+    }
+  };
+
+  const onDoc = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setLoading(true);
+    try {
+      const r = await api.uploadDoc(file);
+      setMessages((m) => [...m, { role: 'assistant', content: `📄 Indexed **${file.name}** (${r.chunks} passages). You can now ask questions about it.` }]);
+    } catch (err) {
+      toast.current.show({ severity: 'error', summary: 'Document failed', detail: err.message });
     } finally {
       setLoading(false);
       e.target.value = '';
@@ -166,8 +182,10 @@ export default function Chat() {
       <div className="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4">
         <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl px-2 py-1.5 shadow-[0_4px_20px_-4px_rgba(79,70,229,0.25)] focus-within:border-indigo-400 focus-within:shadow-[0_6px_28px_-4px_rgba(79,70,229,0.45)] transition-all duration-200">
           <input ref={csvRef} type="file" accept=".csv" hidden onChange={onCsv} />
+          <input ref={docRef} type="file" accept=".pdf,.txt,.md,image/*" hidden onChange={onDoc} />
           <input ref={receiptRef} type="file" accept="image/*" hidden onChange={onReceipt} />
           <Button icon="pi pi-file-import" rounded text severity="secondary" tooltip="Upload CSV" tooltipOptions={{ position: 'top' }} onClick={() => csvRef.current.click()} />
+          <Button icon="pi pi-file-pdf" rounded text severity="secondary" tooltip="Upload document (RAG)" tooltipOptions={{ position: 'top' }} onClick={() => docRef.current.click()} />
           <Button icon="pi pi-camera" rounded text severity="secondary" tooltip="Upload receipt" tooltipOptions={{ position: 'top' }} onClick={() => receiptRef.current.click()} />
           <InputText
             className="flex-1 border-0 bg-transparent shadow-none focus:ring-0 dark:text-slate-100"

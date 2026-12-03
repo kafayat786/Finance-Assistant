@@ -17,5 +17,6 @@ export const env = {
     cheap: process.env.MODEL_CHEAP || 'gemini-2.5-flash-lite',
     smart: process.env.MODEL_SMART || 'gemini-2.5-flash',
     vision: process.env.MODEL_VISION || 'gemini-2.5-flash',
+    embedding: process.env.MODEL_EMBEDDING || 'gemini-embedding-001',
   },
 };

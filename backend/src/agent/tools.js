@@ -2,6 +2,7 @@ import { Type } from '@google/genai';
 import * as analytics from '../services/analytics.js';
 import { Budget } from '../models/Budget.js';
 import { UserMemory } from '../models/UserMemory.js';
+import { searchDocuments } from '../services/rag.js';
 
 // Gemini function declarations. Each maps to a deterministic DB operation — the
 // model decides WHICH to call and with what args; the math stays ours.
@@ -54,6 +55,15 @@ export const toolSchemas = [
     },
   },
   {
+    name: 'search_documents',
+    description: "RAG retrieval: semantic search over the user's uploaded documents (bank statements, bills, contracts, policies). Use for questions about document contents, terms, fees, due dates, or anything not answerable from transaction totals. Cite the source file in your answer.",
+    parameters: {
+      type: Type.OBJECT,
+      properties: { query: { type: Type.STRING, description: 'What to look for, in natural language' } },
+      required: ['query'],
+    },
+  },
+  {
     name: 'save_memory',
     description: 'Persist a durable fact the user states about themselves, e.g. "I get paid on the 1st" or "don\'t count rent in my food budget". Only for lasting facts, not one-off questions.',
     parameters: {
@@ -77,6 +87,10 @@ export const toolExecutors = {
   set_budget: async (uid, a) => {
     await Budget.updateOne({ userId: uid, category: a.category }, { $set: { limit: a.limit } }, { upsert: true });
     return { ok: true, category: a.category, limit: a.limit };
+  },
+  search_documents: async (uid, a) => {
+    const hits = await searchDocuments(uid, a.query);
+    return hits.length ? { passages: hits } : { passages: [], note: 'No relevant uploaded documents found.' };
   },
   save_memory: async (uid, a) => {
     await UserMemory.create({ userId: uid, fact: a.fact, kind: a.kind || 'preference' });

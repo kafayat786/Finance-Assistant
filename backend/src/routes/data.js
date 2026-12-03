@@ -4,6 +4,8 @@ import { Transaction } from '../models/Transaction.js';
 import { Budget } from '../models/Budget.js';
 import { UserMemory } from '../models/UserMemory.js';
 import { ingestCsv } from '../services/ingest.js';
+import { extractText, indexDocument, listDocuments, deleteDocument } from '../services/rag.js';
+import { friendlyAIError } from '../agent/gemini.js';
 import * as analytics from '../services/analytics.js';
 
 const router = Router();
@@ -14,6 +16,25 @@ router.post('/upload/csv', upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'file required' });
   const report = await ingestCsv(req.userId, req.file.buffer);
   res.json(report);
+});
+
+// --- RAG documents: upload -> chunk -> embed -> searchable by the assistant ---
+router.post('/docs', upload.single('file'), async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'file required' });
+  try {
+    const text = await extractText(req.file);
+    const r = await indexDocument(req.userId, req.file.originalname, text);
+    if (!r.chunks) return res.status(422).json({ error: 'No readable text found in that file.' });
+    res.json(r);
+  } catch (e) {
+    console.error('[docs]', e.status || '', e.message);
+    res.status(502).json({ error: friendlyAIError(e) });
+  }
+});
+router.get('/docs', async (req, res) => res.json(await listDocuments(req.userId)));
+router.delete('/docs/:id', async (req, res) => {
+  await deleteDocument(req.userId, req.params.id);
+  res.json({ ok: true });
 });
 
 // --- Dashboard reads (all aggregated server-side) ---
