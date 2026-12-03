@@ -33,6 +33,11 @@ export const api = {
     fd.append('file', file);
     return request('/api/upload/csv', { method: 'POST', body: fd, isForm: true });
   },
+  uploadDoc: (file) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    return request('/api/docs', { method: 'POST', body: fd, isForm: true });
+  },
   uploadReceipt: (file) => {
     const fd = new FormData();
     fd.append('file', file);
