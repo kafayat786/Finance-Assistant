@@ -28,6 +28,7 @@ async function request(path, { method = 'GET', body, isForm } = {}) {
 
 export const api = {
   chat: (message, history) => request('/api/chat', { method: 'POST', body: { message, history } }),
+  refundPolicyChat: (message, history) => request('/api/refund-policy/chat', { method: 'POST', body: { message, history } }),
   uploadCsv: (file) => {
     const fd = new FormData();
     fd.append('file', file);

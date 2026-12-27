@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import TransactionsTable from './TransactionsTable';
 import Budgets from './Budgets';
 import Insights from './Insights';
+import RefundPolicyChat from './RefundPolicyChat';
 import { api } from '../lib/api';
 
 // Explicit class maps (not interpolated) so Tailwind keeps them at build time.
@@ -61,6 +62,8 @@ export default function Dashboard() {
         <h2 className="font-semibold mb-2 text-slate-700 dark:text-slate-200">Transactions</h2>
         <TransactionsTable />
       </div>
+
+      <RefundPolicyChat />
     </div>
   );
 }

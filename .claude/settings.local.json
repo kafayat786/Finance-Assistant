@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node src/scripts/generateSample.js)",
+      "Bash(npm install *)",
+      "Bash(node --input-type=module -e \"import\\('./src/agent/run.js'\\).then\\(\\(\\)=>import\\('./src/routes/data.js'\\)\\).then\\(\\(\\)=>import\\('./src/routes/receipt.js'\\)\\).then\\(\\(\\)=>console.log\\('all modules import OK'\\)\\).catch\\(e=>{console.error\\('IMPORT FAIL:',e.message\\);process.exit\\(1\\)}\\)\")",
+      "Bash(npm run *)",
+      "Bash(node --input-type=module -e ' *)",
+      "PowerShell(Get-Service -Name MongoDB -ErrorAction SilentlyContinue)",
+      "WebFetch(domain:ai.google.dev)",
+      "WebSearch",
+      "Bash(npm uninstall *)",
+      "Bash(node --input-type=module -e \"import\\('./src/agent/run.js'\\).then\\(\\(\\)=>import\\('./src/agent/tools.js'\\)\\).then\\(\\(\\)=>import\\('./src/agent/router.js'\\)\\).then\\(\\(\\)=>console.log\\('Gemini modules import OK'\\)\\).catch\\(e=>{console.error\\('FAIL:',e.message\\);process.exit\\(1\\)}\\)\")",
+      "Bash(rmdir docs/screenshots docs)",
+      "Bash(mkdir -p ui)",
+      "Bash(grep -i \"\\\\.env$\")",
+      "Bash(git branch *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(git config *)",
+      "Bash(FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --env-filter ' *)",
+      "Bash(git add *)",
+      "Bash(git commit -q -m 'Change assistant avatar icon \\(avoid Gemini-like sparkle\\) *)",
+      "Bash(FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --msg-filter 'sed \"/Co-Authored-By/d; /Generated with/d; /🤖/d\"' -- --all)",
+      "Bash(FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --msg-filter ' *)",
+      "Bash(git commit *)"
+    ]
+  }
+}

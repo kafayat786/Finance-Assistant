@@ -7,6 +7,7 @@ import { requireUser } from './middleware/auth.js';
 import chatRoutes from './routes/chat.js';
 import dataRoutes from './routes/data.js';
 import receiptRoutes from './routes/receipt.js';
+import refundPolicyChatRoutes from './routes/refundPolicyChat.js';
 
 const app = express();
 app.use(cors({ origin: env.clientOrigin, credentials: true }));
@@ -17,6 +18,7 @@ app.get('/health', (_req, res) => res.json({ ok: true }));
 
 // All app routes are per-user and require auth.
 app.use('/api/chat', requireUser, chatRoutes);
+app.use('/api/refund-policy/chat', requireUser, refundPolicyChatRoutes);
 app.use('/api/receipt', requireUser, receiptRoutes);
 app.use('/api', requireUser, dataRoutes);
 

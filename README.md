@@ -15,6 +15,7 @@ about your money — ask about spending, scan receipts, track budgets, and more.
 - **Flag unusual spending** — catches charges that are bigger than your normal.
 - **Compare over time** — "Am I spending more than usual this month?"
 - **Budgets** — set a limit and get warned when you're close.
+- **Refund policy help** — ask a Gemini-powered chatbot questions answered from the refund policy.
 - **Remembers you** — tell it "I get paid on the 1st" and it remembers.
 - **Summaries & tips** — plain-English overview and where to cut back.
 
