@@ -38,11 +38,11 @@ export default function RefundPolicyChat() {
   };
 
   return (
-    <div className="fixed bottom-5 left-5 z-[60]">
+    <div className="fixed bottom-5 right-5 z-[60]">
       {open && (
         <section
           aria-label="Refund policy chat"
-          className="absolute bottom-0 left-0 flex h-[400px] max-h-[calc(100vh-2.5rem)] w-[320px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
+          className="absolute bottom-0 right-0 flex h-[400px] max-h-[calc(100vh-2.5rem)] w-[320px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900"
         >
           <header className="flex items-center justify-between bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3 text-white">
             <div>
